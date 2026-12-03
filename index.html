@@ -1539,29 +1539,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="news-section">
   <div class="news-inner">
     <h2 class="news-heading">最新情報</h2>
-    <ul class="news-list">
+    <ul class="news-list" data-wp-news>
+      <!-- news:start（update-news.mjs が書く・手で直さない） -->
       <li>
-        <a href="https://saiteki-net.jp/2026/05/06/yama-c-u-t%e3%83%aa%e3%83%aa%e3%83%bc%e3%82%b9%e3%83%84%e3%82%a2%e3%83%bc-%e7%be%bd%e5%8c%96-%e3%81%ae%e4%bc%9a%e5%a0%b4%e7%89%a9%e8%b2%a9%e9%81%8b%e5%96%b6%e3%82%92%e5%8f%97/" class="news-item">
-          <span class="news-date">2026.05.06</span>
+        <a href="https://saiteki-net.jp/2026/07/04/%e3%83%a9%e3%83%a9%e3%83%b3%e3%83%89%e3%80%8e%e3%83%ac%e3%83%a2%e3%83%b3%e3%82%b8%e3%83%a3%e3%83%a05%e5%91%a8%e5%b9%b4fes%e3%80%8f%e3%81%ae%e4%bc%9a%e5%a0%b4%e7%89%a9%e8%b2%a9%e9%81%8b%e5%96%b6/" class="news-item">
+          <span class="news-date">2026.07.04</span>
           <span class="news-badge">お知らせ</span>
-          <span class="news-text">yama C.U.Tリリースツアー "羽化" の会場物販運営を受託しました。物販専用アプリOPT!M（オプティム）も導入致します。</span>
+          <span class="news-text">ラランド『レモンジャム5周年Fes』の会場物販運営を受託しました。物販専用アプリOPT!M（オプティム）も導入致します。</span>
         </a>
       </li>
       <li>
-        <a href="https://saiteki-net.jp/2026/05/03/viva-la-rock-2026%e3%81%ae%e4%bc%9a%e5%a0%b4%e7%89%a9%e8%b2%a9%e9%81%8b%e5%96%b6%e3%82%92%e5%8f%97%e8%a8%97%e3%81%97%e3%81%be%e3%81%97%e3%81%9f%e3%80%82%e3%82%a2%e3%83%bc%e3%83%86%e3%82%a3%e3%82%b9/" class="news-item">
-          <span class="news-date">2026.05.03</span>
+        <a href="https://saiteki-net.jp/2026/06/25/track15-one-man-tour-2026%e6%9d%b1%e5%90%8d%e9%98%aazepp-%e4%bc%9a%e5%a0%b4%e7%89%a9%e8%b2%a9%e9%81%8b%e5%96%b6%e3%82%92%e5%8f%97%e8%a8%97%e3%81%97%e3%81%be%e3%81%97%e3%81%9f%e3%80%82%e7%89%a9/" class="news-item">
+          <span class="news-date">2026.06.25</span>
           <span class="news-badge">お知らせ</span>
-          <span class="news-text">VIVA LA ROCK 2026の会場物販運営を受託しました。アーティスト物販にて物販専用アプリOPT!M（オプティム）も導入致します。</span>
+          <span class="news-text">TRACK15 ONE MAN TOUR 2026(東名阪Zepp) 会場物販運営を受託しました。物販専用アプリ「OPT!M」（オプティム）の導入も致します。</span>
         </a>
       </li>
       <li>
-        <a href="https://saiteki-net.jp/2026/04/10/%e6%98%a5%e3%81%a8%e3%83%92%e3%82%b3%e3%83%bc%e3%82%ad%e3%80%80%e7%ac%ac3%e5%9b%9e%e5%8d%98%e7%8b%ac%e3%83%a9%e3%82%a4%e3%83%96%e3%80%8c%e3%83%a2%e3%83%b3%e3%82%ad%e3%83%bc%e3%83%93%e3%82%b8%e3%83%8d/" class="news-item">
-          <span class="news-date">2026.04.10</span>
+        <a href="https://saiteki-net.jp/2026/06/17/let-me-know-1st-album-release-tour-2026-%e4%bc%9a%e5%a0%b4%e7%89%a9%e8%b2%a9%e9%81%8b%e5%96%b6%e3%82%92%e5%8f%97%e8%a8%97%e3%81%97%e3%81%be%e3%81%97%e3%81%9f%e3%80%82%e7%89%a9%e8%b2%a9%e5%b0%82/" class="news-item">
+          <span class="news-date">2026.06.17</span>
           <span class="news-badge">お知らせ</span>
-          <span class="news-text">春とヒコーキ　第3回単独ライブ「モンキービジネス」の会場物販運営を受託しました。物販専用アプリOPT!M（オプティム）も導入致します。</span>
+          <span class="news-text">LET ME KNOW 1st album release TOUR 2026 会場物販運営を受託しました。物販専用アプリ「OPT!M」（オプティム）の導入も致します。</span>
         </a>
       </li>
+      <!-- news:end -->
     </ul>
+    <script>
+    /* 最新情報: 開くたびに WordPress のお知らせ（新しい順3件）を読み直す。読めなければ上の控えのまま */
+    (function () {
+      var ul = document.querySelector('.news-list[data-wp-news]');
+      if (!ul || !window.fetch || !window.DOMParser) return;
+      fetch('/wp-json/wp/v2/posts?categories=1&per_page=3&_fields=date,link,title', { credentials: 'omit' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (posts) {
+          if (!Array.isArray(posts) || !posts.length) return;
+          var parser = new DOMParser(), items = [];
+          for (var i = 0; i < posts.length; i++) {
+            var p = posts[i];
+            if (!p || !/^https:\/\/saiteki-net\.jp\//.test(p.link || '') || !p.date || !p.title) return;
+            var li = document.createElement('li'), a = document.createElement('a');
+            a.href = p.link; a.className = 'news-item';
+            var d = document.createElement('span'); d.className = 'news-date'; d.textContent = String(p.date).slice(0, 10).replace(/-/g, '.');
+            var bd = document.createElement('span'); bd.className = 'news-badge'; bd.textContent = 'お知らせ';
+            var t = document.createElement('span'); t.className = 'news-text';
+            t.textContent = parser.parseFromString(String(p.title.rendered || ''), 'text/html').body.textContent;
+            a.appendChild(d); a.appendChild(bd); a.appendChild(t); li.appendChild(a); items.push(li);
+          }
+          while (ul.firstChild) ul.removeChild(ul.firstChild);
+          for (var j = 0; j < items.length; j++) ul.appendChild(items[j]);
+        })
+        .catch(function () {});
+    })();
+    </script>
     <div class="news-more-wrap">
       <a href="https://saiteki-net.jp/topic/" class="news-more">
         新着一覧
