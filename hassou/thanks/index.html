@@ -8,6 +8,13 @@
 <link rel="stylesheet" href="/assets/css/figma-design.css">
 <link rel="stylesheet" href="/assets/css/lp.css">
 <link rel="icon" href="https://saiteki-net.jp/wordpress/wp-content/uploads/2023/01/cropped-favicon-32x32.png" sizes="32x32">
+<!-- LINEヤフー広告 サイトジェネラルタグ（口座 1481464） -->
+<script async src="https://s.yimg.jp/images/listing/tool/cv/ytag.js"></script>
+<script>
+window.yjDataLayer = window.yjDataLayer || [];
+function ytag() { yjDataLayer.push(arguments); }
+ytag({"type":"ycl_cookie", "config":{"ycl_use_non_cookie_storage":true}});
+</script>
 <!-- Google tag（GA4 と Google 広告） -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-477PYR1XK8"></script>
 <script>
@@ -24,7 +31,8 @@
     try { sessionStorage.removeItem('saiteki_lp_sent'); } catch (e) {}
     gtag('event', 'conversion', { send_to: 'AW-659270507/yg8aCKSlzMcdEOvWrroC', value: 1.0, currency: 'JPY', transaction_id: sent.id });
     gtag('event', 'generate_lead', { lp: 'hassou', inquiry_id: sent.id });
-    // Yahoo!広告・ChatGPT 広告の成果タグは、サイテキ名義の口座ができたらここに足す
+    ytag({ "type": "yss_conversion", "config": { "yahoo_conversion_id": "1001425749", "yahoo_conversion_label": "vEVyCPqq1ccdEPDz3a9F", "yahoo_conversion_value": "0" } });
+    // ChatGPT 広告の成果は、サイテキ名義の口座ができたらここに足す
   })();
 </script>
 </head>
