@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>お問い合わせを受け付けました｜単発配送・発送代行｜株式会社サイテキ</title>
+<link rel="stylesheet" href="/assets/css/figma-design.css">
+<link rel="stylesheet" href="/assets/css/lp.css">
+<link rel="icon" href="https://saiteki-net.jp/wordpress/wp-content/uploads/2023/01/cropped-favicon-32x32.png" sizes="32x32">
+<!-- Google tag（GA4 と Google 広告） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-477PYR1XK8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-477PYR1XK8');
+  gtag('config', 'AW-659270507');
+  // 成果はフォームの送信が成功して移ってきたときだけ1回数える（開き直し・直接の訪問では数えない）
+  (function () {
+    var sent = null;
+    try { sent = JSON.parse(sessionStorage.getItem('saiteki_lp_sent') || 'null'); } catch (e) {}
+    if (!sent || sent.lp !== 'hassou') return;
+    try { sessionStorage.removeItem('saiteki_lp_sent'); } catch (e) {}
+    gtag('event', 'conversion', { send_to: 'AW-659270507/yg8aCKSlzMcdEOvWrroC', value: 1.0, currency: 'JPY', transaction_id: sent.id });
+    gtag('event', 'generate_lead', { lp: 'hassou', inquiry_id: sent.id });
+    // Yahoo!広告・ChatGPT 広告の成果タグは、サイテキ名義の口座ができたらここに足す
+  })();
+</script>
+</head>
+<body class="lp">
+<header class="lp-header">
+  <a href="/" aria-label="株式会社サイテキ トップへ"><img src="/assets/brand/logo-white.png" alt="株式会社サイテキ" width="140" height="28"></a>
+</header>
+<main class="lp-thanks">
+  <div class="lp-thanks__box">
+    <h1>お問い合わせを<br>受け付けました。</h1>
+    <p>ありがとうございます。ご入力のメールアドレスに、受付の控えをお送りしました。<br>内容を確認のうえ、担当者よりご連絡いたします。</p>
+    <p style="font-size:14px;color:var(--ink-soft)">控えのメールが届かない場合は、迷惑メールのフォルダをご確認いただくか、お電話（<a href="tel:0368685533">03-6868-5533</a>）でお知らせください。</p>
+    <p><a href="/" class="lp-btn">サイテキのトップへ</a></p>
+  </div>
+</main>
+</body>
+</html>
