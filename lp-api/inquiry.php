@@ -61,7 +61,7 @@ if ($errors) lp_out(422, ['ok' => false, 'error' => 'invalid', 'fields' => $erro
 $extra = [];
 if ($lp === 'nfc') {
   $types = isset($_POST['event_type']) && is_array($_POST['event_type']) ? $_POST['event_type'] : [];
-  $allowed = ['展覧会・博覧会', 'ライブ・フェス', 'コラボカフェ・ポップアップ', 'スタンプラリー', 'その他'];
+  $allowed = ['展覧会・博覧会', 'ライブ・公演', 'コラボカフェ・ポップアップ', 'スタンプラリー', 'その他'];
   $types = array_values(array_intersect($allowed, array_map('strval', $types)));
   $extra['イベントの種類'] = $types ? implode('、', $types) : '（未選択）';
   $extra['開催時期'] = $s('period', 100) ?: '（未記入）';

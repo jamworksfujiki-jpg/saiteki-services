@@ -59,6 +59,14 @@
   });
 })();
 
+/* 電話番号を押したことを GA4 に残す（広告の成果には入れない。見るだけの数） */
+document.addEventListener('click', function (ev) {
+  var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+  if (!a || typeof gtag !== 'function') return;
+  var f = document.getElementById('lp-form');
+  gtag('event', 'tel_click', { lp: f ? f.getAttribute('data-lp') : location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) });
+});
+
 /* スマホの固定ボタンは、フォームが画面に見えている間は隠す */
 (function () {
   var sticky = document.querySelector('.lp-sticky');
