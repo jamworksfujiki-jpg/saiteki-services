@@ -1,6 +1,6 @@
 <?php
 /**
- * 広告用ページ（/nfc/・/hassou/・/coolcare/）のお問い合わせの受け口。2026-12-08（/coolcare/ は 2026-12-15 に追加）
+ * 広告用ページ（/nfc/・/hassou/・/coolcare/・/optim-lp/）のお問い合わせの受け口。2026-12-08（/coolcare/ と /optim-lp/＝種別 optim は 2026-12-15 に追加）
  *
  * - メールは WordPress の wp_mail で送る（WP Mail SMTP の認証つき SMTP・送信元 toiawase@saiteki-net.jp）
  *   ＝ /contact-from/ と同じ送り方。宛先は toiawase@saiteki-net.jp、お客様には受付の控えを返す
@@ -26,6 +26,7 @@ $LPS = [
   'nfc'    => ['label' => 'NFCタグ物販', 'subject' => 'NFCタグ物販'],
   'hassou' => ['label' => '単発配送',     'subject' => '単発配送'],
   'coolcare' => ['label' => 'クールケア（熱中症対策）', 'subject' => 'クールケア'],
+  'optim'  => ['label' => 'OPT!M（モバイルオーダー）', 'subject' => 'OPT!M'],
 ];
 
 $s = function ($k, $max = 200) {
@@ -74,6 +75,16 @@ if ($lp === 'nfc') {
   };
   $extra['イベントの種類'] = $pick('event_type', ['野外フェス・音楽イベント', 'スポーツ大会・競技会', '地域の祭り・マルシェ', '企業・学校の屋外行事', 'その他']);
   $extra['関心のある内容'] = $pick('interest', ['アイスバッグ販売とアイスチャージサービス', 'クールポンチョ', 'クールテント', 'スタッフ向けの暑さ対策', 'まだ決めていない']);
+  $extra['開催時期'] = $s('period', 100) ?: '（未記入）';
+  $extra['来場者数の目安'] = $s('visitors', 100) ?: '（未記入）';
+} elseif ($lp === 'optim') {
+  $pickOptim = function ($key, $allowed) {
+    $v = isset($_POST[$key]) && is_array($_POST[$key]) ? $_POST[$key] : [];
+    $v = array_values(array_intersect($allowed, array_map('strval', $v)));
+    return $v ? implode('、', $v) : '（未選択）';
+  };
+  $extra['イベントの種類'] = $pickOptim('event_type', ['ライブ・コンサート', '音楽フェス', '舞台・ミュージカル', 'アニメ・キャラクターの催し', 'スポーツの試合・大会', 'その他']);
+  $extra['ご希望の形'] = $pickOptim('plan', ['物販の運営ごと任せたい', 'システムだけ借りたい', 'まだ決めていない']);
   $extra['開催時期'] = $s('period', 100) ?: '（未記入）';
   $extra['来場者数の目安'] = $s('visitors', 100) ?: '（未記入）';
 } else {

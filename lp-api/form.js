@@ -1,5 +1,6 @@
-/* 広告用ページのフォーム送信（/nfc/・/hassou/・/coolcare/）。2026-12-08
+/* 広告用ページのフォーム送信（/nfc/・/hassou/・/coolcare/・/optim-lp/）。2026-12-08
  * - 送信が成功したときだけ完了ページへ移る。完了ページで成果（コンバージョン）を1回だけ数える
+ *   完了ページは /種別/thanks/。フォルダ名が種別と違うページは、フォームの data-thanks で場所を指定する（/optim-lp/）
  * - 広告のクリック番号（gclid・yclid）と最初に着いたページを控え、問い合わせメールに添える */
 (function () {
   var KEY = 'saiteki_lp_src';
@@ -40,7 +41,7 @@
       .then(function (res) {
         if (res.status === 200 && res.body && res.body.ok) {
           try { sessionStorage.setItem('saiteki_lp_sent', JSON.stringify({ lp: lp, id: res.body.id })); } catch (e) {}
-          location.href = '/' + lp + '/thanks/';
+          location.href = form.getAttribute('data-thanks') || ('/' + lp + '/thanks/');
           return;
         }
         btn.disabled = false; btn.textContent = label;
