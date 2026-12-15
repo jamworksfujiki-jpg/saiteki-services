@@ -136,7 +136,9 @@
 .lp-form__choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .lp-form__choices label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #b9c0cc; border-radius: var(--r-full); font-weight: 500; font-size: 15px; margin: 0; cursor: pointer; }
 .lp-form__choices input { width: 18px; height: 18px; accent-color: var(--brand-blue); }
-.lp-form__agree { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 500 !important; }
+.lp-form label.lp-form__agree { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 500 !important; }
+/* 文中のリンクも押す所を 44px 取る */
+.lp-form__agree a, .lp-form__alt a, .lp-footer p a { display: inline-block; padding: 12px 0; min-width: 44px; }
 .lp-form__agree input { width: 22px; height: 22px; accent-color: var(--brand-blue); flex-shrink: 0; }
 .lp-form__agree a { color: var(--brand-blue); }
 .lp-form__submit { width: 100%; min-height: 56px; font-size: 18px; margin-top: 8px; }
