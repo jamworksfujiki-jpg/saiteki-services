@@ -8,7 +8,7 @@ const SITE = 'https://saiteki-net.jp';
 const un = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const meta = f => { const h = readFileSync(path.join(ROOT, f), 'utf8'); return { noindex: /name="robots"[^>]*noindex/.test(h), title: un((h.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/｜株式会社サイテキ.*$/, '').trim(), desc: un((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '') }; };
 const line = (f, url) => { const m = meta(f); if (m.noindex || !m.title) return null; return `- [${m.title}](${SITE}${url}): ${m.desc}`; };
-const services = [['genchi-busshou.html'], ['tsuhan.html'], ['seizou.html'], ['system.html'], ['optim.html'], ['postim.html'], ['ectim.html'], ['nfc/index.html', '/nfc/'], ['hassou/index.html', '/hassou/']].map(([f, u]) => line(f, u || '/' + f)).filter(Boolean);
+const services = [['genchi-busshou.html'], ['tsuhan.html'], ['seizou.html'], ['system.html'], ['optim.html'], ['postim.html'], ['ectim.html'], ['nfc/index.html', '/nfc/'], ['hassou/index.html', '/hassou/'], ['optim-lp/index.html', '/optim-lp/']].map(([f, u]) => line(f, u || '/' + f)).filter(Boolean);
 const cols = readdirSync(path.join(ROOT, 'column')).filter(f => f.endsWith('.html') && f !== 'index.html').map(f => line('column/' + f, '/column/' + f)).filter(Boolean);
 if (services.length < 7 || cols.length < 10) { console.error('件数が少なすぎる。書かずに終わります', services.length, cols.length); process.exit(1); }
 const top = meta('index.html');
