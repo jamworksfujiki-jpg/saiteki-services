@@ -25,10 +25,16 @@ ${services.join('\n')}
 ${cols.join('\n')}
 - [コラム一覧](${SITE}/column/)
 
+## 実績
+- [導入実績（ライブ・フェス・舞台の会場物販と OPT!M）](${SITE}/jisseki/): ${meta('jisseki/index.html').desc}
+
 ## 会社情報
 - [会社概要](${SITE}/company-info/)
 - [会社の沿革](${SITE}/history/)
 - [新着情報](${SITE}/topic/)
+- [PR TIMES（プレスリリース）](https://prtimes.jp/main/html/searchrlp/company_id/120041)
+- [note](https://note.com/saiteki_note)
+- [X](https://x.com/saiteki_co_jp)
 `;
 writeFileSync(path.join(ROOT, 'llms.txt'), out);
 console.log('llms.txt: サービス', services.length, '・コラム', cols.length);

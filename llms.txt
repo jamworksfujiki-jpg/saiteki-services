@@ -32,7 +32,13 @@
 - [OPT!M（オプティム）とは？物販の行列を減らすモバイルオーダー](https://saiteki-net.jp/column/what-is-optim.html): OPT!M（オプティム）は、ライブ・フェスの会場物販専用モバイルオーダーです。並んでいる間にスマホで商品を選び、窓口では二次元コードを見せるだけ。仕組みと使い方、導入現場での効果を解説します。
 - [コラム一覧](https://saiteki-net.jp/column/)
 
+## 実績
+- [導入実績（ライブ・フェス・舞台の会場物販と OPT!M）](https://saiteki-net.jp/jisseki/): 株式会社サイテキの導入実績。ライブツアー・音楽フェス・舞台の会場物販の運営と、物販専用アプリ OPT!M（オプティム）の導入を、2023年4月以降のお知らせから 59 件まとめました。
+
 ## 会社情報
 - [会社概要](https://saiteki-net.jp/company-info/)
 - [会社の沿革](https://saiteki-net.jp/history/)
 - [新着情報](https://saiteki-net.jp/topic/)
+- [PR TIMES（プレスリリース）](https://prtimes.jp/main/html/searchrlp/company_id/120041)
+- [note](https://note.com/saiteki_note)
+- [X](https://x.com/saiteki_co_jp)
