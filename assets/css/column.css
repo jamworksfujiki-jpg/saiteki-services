@@ -44,3 +44,6 @@
 .footer-col__all { color: #fff !important; font-weight: 700; }
 @media (max-width: 900px) { .column-grid, .column-index .column-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .column-grid, .column-index .column-grid { grid-template-columns: 1fr; } .article { font-size: 16px; } .article > p:first-of-type { font-size: 17px; } .column-page .section { padding: 64px 20px; } .page-hero--column { min-height: 380px; padding: 130px 20px 56px; } }
+/* 押せる所を44px以上に（コラムのページだけ） */
+.column-page .logo-link { display: inline-flex; align-items: center; min-height: 44px; }
+.column-page .hamburger { min-height: 44px; min-width: 44px; }
